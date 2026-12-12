@@ -1,10 +1,16 @@
-# db2-cdc-tools
-- 通过以下脚本，可以一键初始化 Db2 ASN Capture 程序。
+# Db2 CDC tools
 
-```
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/hellojuantu/db2-cdc-tools/master/script/install.sh)"
-```
-- 运行脚本，<db_name> 需要替换为数据库名 。
-```
-bash ./cdc_tools/cdc_setup.sh <db_name>
-```
+Set up Db2 ASN Capture on the Db2 host. Run the commands as the instance owner.
+The setup script restarts the database, so schedule a maintenance window first.
+
+1. Extract the tools from this checkout into your home directory.
+
+   ```sh
+   tar -xzf cdc_tools.tar.gz -C "$HOME"
+   ```
+
+2. Replace `SAMPLE` with your database name and run the setup script.
+
+   ```sh
+   bash "$HOME/cdc_tools/cdc_setup.sh" SAMPLE
+   ```
